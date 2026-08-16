@@ -1,0 +1,11 @@
+accelerate>=0.27.2
+cryptography>=44.0.0
+diffusers==0.37.1
+huggingface_hub==0.35.1
+numpy>=1.23.5
+pyyaml>=6.0
+runpod>=1.9.0
+safetensors
+setuptools>=67.1.0
+torchao==0.16.0
+transformers==4.57.1

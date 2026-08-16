@@ -1,0 +1,40 @@
+# See https://pre-commit.com for more information
+# See https://pre-commit.com/hooks.html for more hooks
+repos:
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v5.0.0
+  hooks:
+  - id: check-added-large-files
+    args: ['--maxkb=102400'] # can upload <100 MB to github
+  - id: check-executables-have-shebangs
+  - id: check-json
+  - id: check-merge-conflict
+  - id: check-shebang-scripts-are-executable
+  - id: check-toml
+  - id: check-yaml
+  - id: debug-statements
+  - id: detect-private-key
+  - id: end-of-file-fixer
+  - id: mixed-line-ending
+    args: ['--fix=auto']  # replace 'auto' with 'lf' to enforce Linux/Mac line endings or 'crlf' for Windows
+  - id: pretty-format-json
+    args: ['--autofix', '--indent=4', '--no-sort-keys']
+    exclude: '\.ipynb$'
+  - id: requirements-txt-fixer
+  - id: trailing-whitespace
+- repo: local
+  hooks:
+    - id: ruff-check
+      name: ruff check
+      description: "Run python linting"
+      entry: uvx ruff check --fix --config=pyproject.toml
+      language: system
+      types_or: [python, jupyter]
+      stages: [pre-commit, manual]
+    - id: ruff-format
+      name: ruff format
+      description: "Run python formatting"
+      entry: uvx ruff format
+      language: system
+      types_or: [python, jupyter]
+      stages: [pre-commit, manual]

@@ -1,0 +1,53 @@
+# Z-Image-Turbo serverless configuration.
+#
+# Precedence: environment variable > this file > built-in default (see config.py).
+# Any key can be overridden with ZIT_<SECTION>_<KEY>, e.g. ZIT_MODAL_GPU=H100.
+#
+# Secrets are NEVER stored here (this file is tracked by git). Put them in .env
+# or platform secrets: ENCRYPTION_KEY, ALLOW_PLAINTEXT, RUNPOD_API_KEY,
+# RUNPOD_ENDPOINT_ID, HF_TOKEN.
+
+model:
+  # Any HuggingFace repo holding a Z-Image pipeline. The official repo is sharded
+  # BF16. Point this at a repo that also contains transformer/model_fp8.safetensors
+  # and text_encoder/model_fp8.safetensors to enable the FP8 loading path.
+  repo_id: Tongyi-MAI/Z-Image-Turbo
+  # Fallback directory (relative to repo root) used when no platform cache is found
+  local_dir: models
+  # auto | fp8dyn | fp8w | none
+  #   auto   - FP8 dynamic quantization on sm89+, BF16 otherwise
+  #   fp8dyn - force FP8 dynamic; errors on pre-sm89 GPUs instead of degrading
+  #   fp8w   - weight-only FP8 (measured slower than BF16; for comparison only)
+  #   none   - stay BF16
+  quantization: auto
+
+# Default generation params. Every request may override them per call.
+inference:
+  steps: 9
+  width: 1280
+  height: 720
+  jpeg_quality: 100
+
+modal:
+  app_name: zit-serverless
+  gpu: A100-40GB
+  timeout: 600            # seconds, per request
+  scaledown_window: 2     # seconds idle before the container is released
+  models_dir: /models     # where weights are baked inside the image
+  hf_secret: huggingface-secret
+  encryption_secret: encryption-secret
+
+runpod:
+  # Your own DockerHub target — change before running scripts/build.sh
+  docker_image: your-dockerhub-user/zit:release
+  request_timeout: 120    # seconds; the handler aborts past this to avoid idle cost
+  hf_cache_root: /runpod-volume/huggingface-cache/hub
+
+client:
+  # URL of your deployed Modal or RunPod endpoint.
+  # Override with --url or the ENDPOINT_URL env var.
+  endpoint_url: ""
+  max_retries: 3
+  base_timeout: 240       # seconds; covers first-boot-after-deploy (~2min). Restored cold starts are ~20-40s
+  per_image_timeout: 15   # extra seconds per additional n_samples
+  output_dir: /tmp

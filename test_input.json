@@ -1,0 +1,10 @@
+{
+    "input": {
+        "prompt": "A young woman sitting inside a cafe by a large window on a rainy evening. Long black hair, natural bare face, subtle skin detail, light smile, looking directly at the camera. Soft beige cropped knit top, khaki shorts. Both hands holding a single coffee cup on a bare wooden table. Raindrops on the glass, pedestrians with umbrellas passing outside, blurred street. Photograph, warm interior light, shallow depth of field, face and upper body in sharp focus, neutral warm tones, shot on 35mm film, photorealistic.",
+        "width": 1088,
+        "height": 1920,
+        "steps": 9,
+        "seed": 42,
+        "n_samples": 1
+    }
+}
